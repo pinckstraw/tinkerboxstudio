@@ -255,7 +255,7 @@ document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.c
 const views=['home','works','services','process','contact'];
 const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';for(const id of views)document.getElementById(id).classList.toggle('on',id===v);for(const a of document.querySelectorAll('nav .links a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v),a.getAttribute('href')==='#'+v&&a.setAttribute('aria-current','page');window.scrollTo(0,0);};
 addEventListener('hashchange',show);show();
-const FORM_URL='';
+const FORM_URL='https://script.google.com/macros/s/AKfycbzrschl_zuBSSKNRd883UsMAzpiUrO4UwP18FbXFfFteqnWl4x53ymoyjwWHWd5xYopIA/exec';
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg'),btn=e.target.querySelector('button');
 if(!FORM_URL){m.textContent='表單還在設定中，請先用 LINE 聯絡我。';return;}
 btn.disabled=true;m.textContent='送出中…';
