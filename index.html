@@ -6,7 +6,7 @@
 <title>敲敲盒子 TinkerBox・客製小工具</title>
 <meta name="claude:search" content="分頁式個人接案官網，介紹為客戶量身打造網頁小工具的服務。以上方選單切換首頁、作品集、服務項目、合作流程與聯絡表單等分頁。米白底搭配黃、粉、藍、綠的蠟筆色塊，作品以實際系統的截圖呈現，類似自由工作者的作品集網站。">
 <meta property="og:title" content="敲敲盒子 TinkerBox・客製小工具">
-<meta property="og:description" content="把重複、麻煩的手動流程，變成打開就能用的網頁小工具。共用紀錄、訂單管理、自動計算、互動教材。">
+<meta property="og:description" content="每天在用的現成小系統，買了就能用，再照你的習慣調整。訂便當、英文闖關、共用紀錄、自動計算，一次買斷不用月費。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +50,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <header>
 <nav>
 <a class="logo" href="#home"><img src="img/logo-h.png" alt="TinkerBox 敲敲盒子" width="900" height="150"><span class="tag">客製小工具</span></a>
-<div class="links"><a href="#home">首頁</a><a href="#works">作品</a><a href="#services">服務</a><a href="#process">流程</a><a href="#contact">聯絡</a></div>
+<div class="links"><a href="#home">首頁</a><a href="#works">系統</a><a href="#services">怎麼買</a><a href="#process">流程</a><a href="#contact">聯絡</a></div>
 </nav>
 </header>
 
@@ -68,10 +68,10 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <section class="band view" id="home">
 <div class="wrap hero">
 <div>
-<h1>現成的軟體做不到？<br>我幫你做一個剛剛好的。</h1>
-<p class="lead">把每天重複、麻煩、要手動整理的事，變成一個打開就能用的網頁小工具。手機、電腦都能用，家人同事一起共用。顏色和風格也照你的喜好訂做，不用將就現成軟體的樣子。</p>
-<div class="acts"><a class="btn" href="#contact">聊聊你的需求</a><a class="btn ghost" href="#works">先看作品</a></div>
-<div class="tags"><span>共用紀錄</span><span>訂單管理</span><span>自動計算</span><span>互動教材</span><span>專屬配色</span></div>
+<h1>不用從零開始，<br>買一套現成的，再改成你的。</h1>
+<p class="lead">這些小系統都是我為了解決自己的麻煩做的，每天都在用：辦公室訂便當、親子英文、家人共用紀錄、各種自動計算。買了就能用，需要的話再加欄位、調流程、換成你喜歡的顏色。一次買斷，不用月費。</p>
+<div class="acts"><a class="btn" href="#works">看看有哪些系統</a><a class="btn ghost" href="#contact">聊聊你的需求</a></div>
+<div class="tags"><span>買了就能用</span><span>可客製調整</span><span>專屬配色</span><span>一次買斷</span></div>
 </div>
 <div class="art">
 <svg viewBox="0 0 560 440" role="img" aria-label="筆電與手機上顯示著量身打造的小工具">
@@ -140,8 +140,8 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 </style>
 <section class="band view" id="works">
 <div class="wrap">
-<h2>作品：都是「現成的做不到」</h2>
-<p class="intro">每一個都從真實的困擾出發，每天都在用。配色和風格也各不相同，你的工具同樣可以照喜好訂做。</p>
+<h2>現成系統：都是我每天在用的</h2>
+<p class="intro">每一套都是從真實的麻煩做出來、天天在用的。直接買就能用，也可以照你的習慣調整功能和配色。</p>
 <div class="wtabs" role="tablist" id="wtabs"></div>
 <div id="worklist"></div>
 </div>
@@ -162,9 +162,9 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 </style>
 <section class="band view" id="services">
 <div class="wrap">
-<h2>我可以幫你做什麼</h2>
+<h2>怎麼買</h2>
 <div class="grid" id="svcgrid"></div>
-<div class="fit"><p>不確定你的需求能不能做成工具？先聊聊，不收費。</p><a class="btn" href="#contact">告訴我你的困擾</a></div>
+<div class="fit"><p>不知道哪一套適合你，或要改多少？先聊聊，不收費。</p><a class="btn" href="#contact">告訴我你的困擾</a></div>
 </div>
 </section>
 
@@ -213,8 +213,8 @@ form .btn{background:#F5C431;color:#3B2A20;justify-self:start}
 <form id="f">
 <label for="nm">你的稱呼<input id="nm" required autocomplete="name"></label>
 <label for="ct">怎麼聯絡你<input id="ct" required placeholder="LINE ID 或 Email"></label>
-<label for="tp">想做的類型<select id="tp"><option>共用紀錄</option><option>訂單管理</option><option>自動計算</option><option>互動教材</option><option>還不確定</option></select></label>
-<label for="dt">現在的困擾<textarea id="dt" required placeholder="例如：每週都要手動整理學生出缺勤，很花時間"></textarea></label>
+<label for="tp">有興趣的類型<select id="tp"><option>訂單管理</option><option>共用紀錄</option><option>自動計算</option><option>互動教材</option><option>還不確定</option></select></label>
+<label for="dt">現在的困擾<textarea id="dt" required placeholder="例如：辦公室訂便當每次都要手動統計，很花時間"></textarea></label>
 <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="btn" type="submit">送出</button>
 <p id="msg" role="status"></p>
@@ -232,24 +232,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 {
-const shots={baby:'img/baby.jpg',leave:'img/leave.jpg',eng:'img/english.jpg',jpy:'img/jpy.jpg',loan:'img/loan.jpg'};
-const alts={baby:'育兒日誌的疫苗頁：顯示已完成劑數與接下來的疫苗',leave:'特休計算器首頁：本年度剩餘特休天數與時數',eng:'英文教室的怪獸闖關地圖',jpy:'台日匯率記帳本：輸入日期與含手續費的實際匯率',loan:'房貸試算：每月還款金額與自備款、貸款比例'};
+const shots={bento:'img/bento.jpg',baby:'img/baby.jpg',leave:'img/leave.jpg',eng:'img/english.jpg',jpy:'img/jpy.jpg',loan:'img/loan.jpg'};
+const alts={bento:'訂便當系統：今日菜單、熱門排行與訂單統計',baby:'育兒日誌的疫苗頁：顯示已完成劑數與接下來的疫苗',leave:'特休計算器首頁：本年度剩餘特休天數與時數',eng:'英文教室的怪獸闖關地圖',jpy:'台日匯率記帳本：輸入日期與含手續費的實際匯率',loan:'房貸試算：每月還款金額與自備款、貸款比例'};
 const works=[
-{k:'baby',t:'育兒日誌',kind:'共用紀錄',p:'市面上的育兒 App 只能記錄事件，看不出是誰記的，也沒辦法追蹤疫苗進度。',d:'每筆紀錄都標示輸入者，加上疫苗狀態追蹤，還有留言功能，讓家人和保母直接在上面交流。',r:'照顧的人一多也不會亂，誰做了什麼、下一劑疫苗什麼時候打，一眼就清楚。',a:'團隊交接、店務紀錄、多人共用的日誌，都能這樣做。'},
-{k:'leave',t:'特休計算器',kind:'自動計算',p:'公司系統只顯示「已經請了多久」，想知道還剩多少假，每次都得自己算。',d:'輸入年資和請假紀錄，系統自動算出剩餘的特休時數。',r:'不用再翻資料、按計算機，排假時隨時都能查到剩多少。',a:'請假管理、點數累計、費用試算，都能變成一鍵查詢。'},
-{k:'jpy',t:'台日匯率記帳本',kind:'自動計算',p:'在日本刷卡，實際匯率還要加手續費，很難算清楚；幫家人代購時，帳又容易混在一起。',d:'輸入日圓就自動換成含手續費的台幣，代購的品項可以分人記錄，各自統計。',r:'旅行中邊買邊記，回國後每個人該付多少，一目了然。',a:'旅遊記帳、團購分帳、代購對帳，都能這樣整理。'},
-{k:'loan',t:'房貸試算',kind:'自動計算',p:'買預售屋時，訂金、簽約金、工程款分好幾階段付，再加上房貸，很難一次看清楚要準備多少錢。',d:'輸入總價和自備款，自動算出每月還款、總利息，以及自備和貸款的比例。',r:'多付一點頭期款能省多少利息，馬上看得到，做決定更有底。',a:'貸款試算、分期付款、預算規劃，都能做成這樣的工具。'},
-{k:'eng',t:'英文教室',kind:'互動教材',p:'遠距教孩子英文時，互動少，孩子很難有動力。',d:'做成爸媽和孩子可以即時互動的教學網頁，搭配闖關遊戲和圖鑑收集。',r:'學英文變得像玩遊戲，孩子會為了過關、集滿圖鑑而主動練習。',a:'補習班、家教、親子共學的互動教材，都可以量身設計。'}];
+{k:'bento',t:'訂便當系統',kind:'訂單管理',p:'以前辦公室訂便當靠 Email 來回，我要一筆一筆複製貼上，再數相同的品項有幾份、總共多少錢，才能跟老闆下訂，非常花時間。',d:'同事自己上網點餐，也能查詢或修改；到時間自動結單。系統自動合併相同品項、算好份數和總金額，還有今日熱門排行。手機、電腦都能用。',r:'結單後直接截圖傳給老闆下訂，原本要整理好久的事，現在幾秒鐘就完成。',a:'菜單、店家、結單時間都能自己設定，也可以改成飲料團購、社團訂餐、活動報名。'},
+{k:'eng',t:'英文教室',kind:'互動教材',p:'遠距教孩子英文時，互動少，孩子很難有動力。',d:'爸媽和孩子可以即時互動的教學網頁，搭配闖關地圖和怪獸圖鑑收集。',r:'學英文變得像玩遊戲，孩子會為了過關、集滿圖鑑而主動練習。',a:'可以換成你的教材和單字，適合家教、補習班、親子共學。'},
+{k:'baby',t:'育兒日誌',kind:'共用紀錄',p:'市面上的育兒 App 只能記錄事件，看不出是誰記的，也沒辦法追蹤疫苗進度。',d:'每筆紀錄都標示輸入者，加上疫苗狀態追蹤，還有留言功能，讓家人和保母直接在上面交流。',r:'照顧的人一多也不會亂，誰做了什麼、下一劑疫苗什麼時候打，一眼就清楚。',a:'可以改成團隊交接、店務紀錄、任何多人共用的日誌。'},
+{k:'leave',t:'特休計算器',kind:'自動計算',p:'公司系統只顯示「已經請了多久」，想知道還剩多少假，每次都得自己算。',d:'輸入年資和請假紀錄，系統自動算出剩餘的特休時數。',r:'不用再翻資料、按計算機，排假時隨時都能查到剩多少。',a:'可以照你公司的請假規則調整，也能改成點數累計、費用試算。'},
+{k:'jpy',t:'匯率記帳本',kind:'自動計算',p:'出國刷卡，實際匯率還要加手續費，很難算清楚；幫家人代購時，帳又容易混在一起。',d:'輸入外幣就自動換成含手續費的台幣，代購的品項可以分人記錄，各自統計。',r:'旅行中邊買邊記，回國後每個人該付多少，一目了然。',a:'可以換成任何國家的幣別，也能關掉代購、只當旅遊記帳。'},
+{k:'loan',t:'房貸試算',kind:'自動計算',p:'買預售屋時，訂金、簽約金、工程款分好幾階段付，再加上房貸，很難一次看清楚要準備多少錢。',d:'輸入總價和自備款，自動算出每月還款、總利息，以及自備和貸款的比例。',r:'多付一點頭期款能省多少利息，馬上看得到，做決定更有底。',a:'可以加上你常用的付款方式，也能改成分期付款、預算規劃。'}];
 document.getElementById('wtabs').innerHTML=works.map((w,i)=>`<button type="button" role="tab" id="wt-${w.k}" aria-selected="${i===0}">${w.t}</button>`).join('');
-document.getElementById('worklist').innerHTML=works.map((w,i)=>`<article class="work${i===0?' on':''}" id="w-${w.k}"><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy"></div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask">你也有類似的需求嗎？${w.a}</p></div></article>`).join('');
+document.getElementById('worklist').innerHTML=works.map((w,i)=>`<article class="work${i===0?' on':''}" id="w-${w.k}"><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy"></div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p></div></article>`).join('');
 const ic=(s)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--soft)"/>${s}</svg>`;
 const svcs=[
-{t:'共用紀錄',p:'多人一起輸入、看得到誰做了什麼，還能留言交流。',e:'例：保母交接、店務日誌、社團簽到',i:ic('<rect x="11" y="10" width="22" height="25" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M16 18h12M16 24h12M16 30h7" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>')},
-{t:'訂單管理',p:'客人填表自動進表格，進度自動更新，一鍵產生報價單。',e:'例：接案管理、團購訂單、活動報名',i:ic('<rect x="10" y="10" width="24" height="25" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M15 17l2 2 3.5-3.5M15 27l2 2 3.5-3.5M24 18h5M24 28h5" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')},
-{t:'自動計算',p:'把每次都要按計算機的事，變成輸入就有答案。',e:'例：剩餘假期、團購統計、報價試算',i:ic('<rect x="12" y="9" width="20" height="26" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><rect x="16" y="13" width="12" height="5" fill="#000"/><circle cx="17.5" cy="24" r="1.8" fill="#000"/><circle cx="26.5" cy="24" r="1.8" fill="#000"/><circle cx="17.5" cy="30" r="1.8" fill="#000"/><circle cx="26.5" cy="30" r="1.8" fill="#000"/>')},
-{t:'互動教材',p:'用闖關、收集的方式，讓學習變得有動力。',e:'例：單字練習、親子共學、課後複習',i:ic('<path d="M22 10l3.5 7 7.5 1-5.5 5.3 1.3 7.7L22 27.4 15.2 31l1.3-7.7L11 18l7.5-1z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')}];
+{t:'現成系統',p:'從上面挑一套，買了就能用。一次買斷，不用月費。',e:'小工具 NT$300 起，共用系統 NT$800 起',i:ic('<rect x="10" y="14" width="24" height="20" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M10 20h24M18 14v-3h8v3" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')},
+{t:'客製調整',p:'照你的習慣加欄位、改流程、換配色、做手機版。',e:'每項 NT$100 起',i:ic('<path d="M14 30l12-12M24 14l6 6M12 32l2-6 4 4z" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')},
+{t:'追加功能',p:'需要原本沒有的功能，例如匯出、提醒、統計圖。',e:'每項 NT$300',i:ic('<circle cx="22" cy="22" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M22 16v12M16 22h12" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>')},
+{t:'全新訂做',p:'找不到合用的，就從頭幫你做一套，內含 6 項功能調整。',e:'NT$1,500 起',i:ic('<path d="M22 10l3.5 7 7.5 1-5.5 5.3 1.3 7.7L22 27.4 15.2 31l1.3-7.7L11 18l7.5-1z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')}];
 document.getElementById('svcgrid').innerHTML=svcs.map(s=>`<div class="svc">${s.i}<h3>${s.t}</h3><p>${s.p}</p><p class="eg">${s.e}</p></div>`).join('');
-const flow=[['聊需求','用你的話說說現在怎麼做、哪裡最麻煩。'],['給方案與報價','說明會做成什麼樣子、多久完成、費用多少。'],['製作與試用','先給你試用版，邊用邊調整到順手。'],['上線與維護','幫你上線，之後有問題或想加功能都能找我。']];
+const flow=[['選系統','說說你現在怎麼做、哪裡最麻煩，我推薦適合的系統和要調整的地方。'],['報價','清楚列出品項、價格和交付時間，付 30% 訂金後開始。'],['調整與試用','交付後試用 7 天，範圍內的調整不限次數。'],['交付與保固','附安裝說明和設定影片，交付後 7 天內系統出錯免費修。']];
 document.getElementById('flow').innerHTML=flow.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(3);for(const x of document.querySelectorAll('#wtabs button'))x.setAttribute('aria-selected',x===b);for(const a of document.querySelectorAll('.work'))a.classList.toggle('on',a.id==='w-'+k);});
 const views=['home','works','services','process','contact'];
