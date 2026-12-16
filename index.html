@@ -120,7 +120,11 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <style>
 #works{background:var(--y);color:var(--ink)}
 #works .intro{color:var(--ink);opacity:.85;margin-top:12px;max-width:36em}
-.wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.wcats{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.wcats button{font:inherit;font-size:15px;font-weight:700;min-height:38px;padding:0 14px;border-radius:10px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+.wcats button[aria-pressed=true]{background:var(--y);box-shadow:inset 0 0 0 2px var(--ink)}
+.wtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.wtabs button[hidden]{display:none}
 .wtabs button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 .wtabs button[aria-selected=true]{background:var(--ink);color:var(--y)}
 .work{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px)}
@@ -142,6 +146,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <div class="wrap">
 <h2>現成系統：都是我每天在用的</h2>
 <p class="intro">每一套都是從真實的麻煩做出來、天天在用的。直接買就能用，也可以照你的習慣調整功能和配色。</p>
+<div class="wcats" id="wcats" aria-label="作品分類"></div>
 <div class="wtabs" role="tablist" id="wtabs"></div>
 <div id="worklist"></div>
 </div>
@@ -236,11 +241,11 @@ const shots={bento:'img/bento.jpg',baby:'img/baby.jpg',leave:'img/leave.jpg',eng
 const alts={bento:'訂便當系統：今日菜單、熱門排行與訂單統計',baby:'育兒日誌的疫苗頁：顯示已完成劑數與接下來的疫苗',leave:'特休計算器首頁：本年度剩餘特休天數與時數',eng:'英文教室的怪獸闖關地圖',jpy:'台日匯率記帳本：輸入日期與含手續費的實際匯率',loan:'房貸試算：每月還款金額與自備款、貸款比例'};
 const works=[
 {k:'bento',t:'訂便當系統',kind:'訂單管理',p:'以前辦公室訂便當靠 Email 來回，我要一筆一筆複製貼上，再數相同的品項有幾份、總共多少錢，才能跟老闆下訂，非常花時間。',d:'同事自己上網點餐，也能查詢或修改；到時間自動結單。系統自動合併相同品項、算好份數和總金額，還有今日熱門排行。後台還能管收款（現金、轉帳、儲值）、比對轉帳，午餐和下午茶分開統計。手機、電腦都能用。',r:'結單後直接截圖傳給老闆下訂，原本要整理好久的事，現在幾秒鐘就完成。',a:'菜單、店家、結單時間都能自己設定，也可以改成飲料團購、社團訂餐、活動報名。'},
-{k:'eng',t:'英文教室',kind:'互動教材',p:'遠距教孩子英文時，互動少，孩子很難有動力。',d:'爸媽和孩子可以即時互動的教學網頁，搭配闖關地圖和怪獸圖鑑收集。',r:'學英文變得像玩遊戲，孩子會為了過關、集滿圖鑑而主動練習。',a:'可以換成你的教材和單字，適合家教、補習班、親子共學。'},
-{k:'baby',t:'育兒日誌',kind:'共用紀錄',p:'市面上的育兒 App 只能記錄事件，看不出是誰記的，也沒辦法追蹤疫苗進度。',d:'每筆紀錄都標示輸入者，加上疫苗狀態追蹤，還有留言功能，讓家人和保母直接在上面交流。',r:'照顧的人一多也不會亂，誰做了什麼、下一劑疫苗什麼時候打，一眼就清楚。',a:'可以改成團隊交接、店務紀錄、任何多人共用的日誌。'},
-{k:'leave',t:'特休計算器',kind:'自動計算',p:'公司系統只顯示「已經請了多久」，想知道還剩多少假，每次都得自己算。',d:'輸入年資和請假紀錄，系統自動算出剩餘的特休時數。',r:'不用再翻資料、按計算機，排假時隨時都能查到剩多少。',a:'可以照你公司的請假規則調整，也能改成點數累計、費用試算。'},
-{k:'jpy',t:'匯率記帳本',kind:'自動計算',p:'出國刷卡，實際匯率還要加手續費，很難算清楚；幫家人代購時，帳又容易混在一起。',d:'輸入外幣就自動換成含手續費的台幣，代購的品項可以分人記錄，各自統計。',r:'旅行中邊買邊記，回國後每個人該付多少，一目了然。',a:'可以換成任何國家的幣別，也能關掉代購、只當旅遊記帳。'},
-{k:'loan',t:'房貸試算',kind:'自動計算',p:'買預售屋時，訂金、簽約金、工程款分好幾階段付，再加上房貸，很難一次看清楚要準備多少錢。',d:'輸入總價和自備款，自動算出每月還款、總利息，以及自備和貸款的比例。',r:'多付一點頭期款能省多少利息，馬上看得到，做決定更有底。',a:'可以加上你常用的付款方式，也能改成分期付款、預算規劃。'}];
+{k:'eng',t:'英文教室',kind:'親子育兒',p:'遠距教孩子英文時，互動少，孩子很難有動力。',d:'爸媽和孩子可以即時互動的教學網頁，搭配闖關地圖和怪獸圖鑑收集。',r:'學英文變得像玩遊戲，孩子會為了過關、集滿圖鑑而主動練習。',a:'可以換成你的教材和單字，適合家教、補習班、親子共學。'},
+{k:'baby',t:'育兒日誌',kind:'親子育兒',p:'市面上的育兒 App 只能記錄事件，看不出是誰記的，也沒辦法追蹤疫苗進度。',d:'每筆紀錄都標示輸入者，加上疫苗狀態追蹤，還有留言功能，讓家人和保母直接在上面交流。',r:'照顧的人一多也不會亂，誰做了什麼、下一劑疫苗什麼時候打，一眼就清楚。',a:'可以改成團隊交接、店務紀錄、任何多人共用的日誌。'},
+{k:'leave',t:'特休計算器',kind:'辦公室小工具',p:'公司系統只顯示「已經請了多久」，想知道還剩多少假，每次都得自己算。',d:'輸入年資和請假紀錄，系統自動算出剩餘的特休時數。',r:'不用再翻資料、按計算機，排假時隨時都能查到剩多少。',a:'可以照你公司的請假規則調整，也能改成點數累計、費用試算。'},
+{k:'jpy',t:'匯率記帳本',kind:'費用計算機',p:'出國刷卡，實際匯率還要加手續費，很難算清楚；幫家人代購時，帳又容易混在一起。',d:'輸入外幣就自動換成含手續費的台幣，代購的品項可以分人記錄，各自統計。',r:'旅行中邊買邊記，回國後每個人該付多少，一目了然。',a:'可以換成任何國家的幣別，也能關掉代購、只當旅遊記帳。'},
+{k:'loan',t:'房貸試算',kind:'費用計算機',p:'買預售屋時，訂金、簽約金、工程款分好幾階段付，再加上房貸，很難一次看清楚要準備多少錢。',d:'輸入總價和自備款，自動算出每月還款、總利息，以及自備和貸款的比例。',r:'多付一點頭期款能省多少利息，馬上看得到，做決定更有底。',a:'可以加上你常用的付款方式，也能改成分期付款、預算規劃。'}];
 document.getElementById('wtabs').innerHTML=works.map((w,i)=>`<button type="button" role="tab" id="wt-${w.k}" aria-selected="${i===0}">${w.t}</button>`).join('');
 document.getElementById('worklist').innerHTML=works.map((w,i)=>`<article class="work${i===0?' on':''}" id="w-${w.k}"><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy"></div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p></div></article>`).join('');
 const ic=(s)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--soft)"/>${s}</svg>`;
@@ -252,7 +257,12 @@ const svcs=[
 document.getElementById('svcgrid').innerHTML=svcs.map(s=>`<div class="svc">${s.i}<h3>${s.t}</h3><p>${s.p}</p><p class="eg">${s.e}</p></div>`).join('');
 const flow=[['選系統','說說你現在怎麼做、哪裡最麻煩，我推薦適合的系統和要調整的地方。'],['報價','清楚列出品項、價格和交付時間，付 30% 訂金後開始。'],['調整與試用','交付後試用 7 天，範圍內的調整不限次數。'],['交付與保固','附安裝說明，交付後 7 天內系統出錯免費修。']];
 document.getElementById('flow').innerHTML=flow.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
-document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.id.slice(3);for(const x of document.querySelectorAll('#wtabs button'))x.setAttribute('aria-selected',x===b);for(const a of document.querySelectorAll('.work'))a.classList.toggle('on',a.id==='w-'+k);});
+const pick=(k)=>{for(const x of document.querySelectorAll('#wtabs button'))x.setAttribute('aria-selected',x.id==='wt-'+k);for(const a of document.querySelectorAll('.work'))a.classList.toggle('on',a.id==='w-'+k);};
+document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.id.slice(3));});
+const cats=['全部','親子育兒','費用計算機','辦公室小工具','訂單管理'];
+const wc=document.getElementById('wcats');
+wc.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
+wc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.textContent;for(const x of wc.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);let first=null;for(const w of works){const show=c==='全部'||w.kind===c;document.getElementById('wt-'+w.k).hidden=!show;if(show&&!first)first=w.k;}if(first)pick(first);});
 const views=['home','works','services','process','contact'];
 const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';for(const id of views)document.getElementById(id).classList.toggle('on',id===v);for(const a of document.querySelectorAll('nav .links a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v),a.getAttribute('href')==='#'+v&&a.setAttribute('aria-current','page');window.scrollTo(0,0);};
 addEventListener('hashchange',show);show();
