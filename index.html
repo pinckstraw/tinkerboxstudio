@@ -200,7 +200,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 form{display:grid;gap:14px}
 label{font-weight:500;font-size:15px;display:grid;gap:6px}
 input,textarea,select{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid #6B5547;background:#2C2019;color:#FBF7EC;min-height:48px}
-textarea{min-height:120px;resize:vertical}
+textarea{min-height:80px;resize:vertical}
 form .btn{background:#F5C431;color:#3B2A20;justify-self:start}
 #msg{min-height:1.5em;color:#F5C431;font-weight:500}
 .note{font-size:13px;color:#a09d95}
@@ -210,7 +210,7 @@ form .btn{background:#F5C431;color:#3B2A20;justify-self:start}
 <div class="wrap ct">
 <div class="info">
 <h2>說說你的麻煩事</h2>
-<p>不用懂技術，用你自己的話描述就好：現在怎麼做、哪裡最花時間、希望變成什麼樣子。我會在兩天內回覆。</p>
+<p>不用懂技術，用你自己的話回答就好。我看完會告訴你：現成的系統可以直接用，還是需要調整，並一次報好價格。兩天內回覆。</p>
 <a class="line" href="https://line.me/R/ti/p/@614htgps" style="display:block;text-decoration:none">LINE 官方帳號<br><b>@614htgps</b></a>
 <a class="line threads" href="https://www.threads.net/@tinkerboxstudio" style="display:block;text-decoration:none;background:#FBF7EC;color:#3B2A20">Threads<br><b>@tinkerboxstudio</b></a>
 <a class="line" href="https://www.instagram.com/tinkerboxstudio/" style="display:block;text-decoration:none;background:#F49AB0;color:#3B2A20">Instagram<br><b>@tinkerboxstudio</b></a>
@@ -218,8 +218,11 @@ form .btn{background:#F5C431;color:#3B2A20;justify-self:start}
 <form id="f">
 <label for="nm">你的稱呼<input id="nm" required autocomplete="name"></label>
 <label for="ct">怎麼聯絡你<input id="ct" required placeholder="LINE ID 或 Email"></label>
-<label for="tp">有興趣的類型<select id="tp"><option>訂單管理</option><option>共用紀錄</option><option>自動計算</option><option>互動教材</option><option>還不確定</option></select></label>
-<label for="dt">現在的困擾<textarea id="dt" required placeholder="例如：辦公室訂便當每次都要手動統計，很花時間"></textarea></label>
+<label for="tp">想用哪一套系統<select id="tp"><option>訂便當系統</option><option>英文教室</option><option>育兒日誌</option><option>特休計算器</option><option>匯率記帳本</option><option>房貸試算</option><option>都不像，想全新訂做</option><option>還不確定</option></select></label>
+<label for="q1">你現在是怎麼做這件事的？<textarea id="q1" required placeholder="例如：用 Email 收大家的訂單，再自己整理成 Excel"></textarea></label>
+<label for="q2">最麻煩的是哪一步？<textarea id="q2" required placeholder="例如：每次都要一筆一筆數份數、算總金額"></textarea></label>
+<label for="q3">有幾個人會一起用？<input id="q3" required placeholder="例如：只有我自己／全辦公室約 20 人"></label>
+<label for="q4">有沒有一定要有的功能或欄位？（選填）<textarea id="q4" placeholder="例如：要能分午餐和下午茶、要能匯出 Excel"></textarea></label>
 <input id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <button class="btn" type="submit">送出</button>
 <p id="msg" role="status"></p>
@@ -270,7 +273,7 @@ const FORM_URL='https://script.google.com/macros/s/AKfycbzrschl_zuBSSKNRd883UsMA
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg'),btn=e.target.querySelector('button');
 if(!FORM_URL){m.textContent='表單還在設定中，請先用 LINE 聯絡我。';return;}
 btn.disabled=true;m.textContent='送出中…';
-const d=new URLSearchParams({name:document.getElementById('nm').value,contact:document.getElementById('ct').value,type:document.getElementById('tp').value,detail:document.getElementById('dt').value,website:document.getElementById('hp').value});
+const d=new URLSearchParams({name:document.getElementById('nm').value,contact:document.getElementById('ct').value,type:document.getElementById('tp').value,detail:['現在怎麼做：'+document.getElementById('q1').value,'最麻煩的一步：'+document.getElementById('q2').value,'使用人數：'+document.getElementById('q3').value,'必要功能：'+(document.getElementById('q4').value||'無')].join('\n'),website:document.getElementById('hp').value});
 try{await fetch(FORM_URL,{method:'POST',mode:'no-cors',body:d});m.textContent='已收到！我會在兩天內回覆你。';e.target.reset();}catch(err){m.textContent='送出失敗，請改用 LINE 聯絡我。';}
 btn.disabled=false;});
 }
