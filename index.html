@@ -258,7 +258,7 @@ const svcs=[
 {t:'追加功能',p:'需要原本沒有的功能，例如匯出、提醒、統計圖。',e:'每項 NT$300',i:ic('<circle cx="22" cy="22" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M22 16v12M16 22h12" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>')},
 {t:'全新訂做',p:'找不到合用的，就從頭幫你做一套，內含 6 項功能調整。',e:'NT$1,500 起',i:ic('<path d="M22 10l3.5 7 7.5 1-5.5 5.3 1.3 7.7L22 27.4 15.2 31l1.3-7.7L11 18l7.5-1z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')}];
 document.getElementById('svcgrid').innerHTML=svcs.map(s=>`<div class="svc">${s.i}<h3>${s.t}</h3><p>${s.p}</p><p class="eg">${s.e}</p></div>`).join('');
-const flow=[['選系統','說說你現在怎麼做、哪裡最麻煩，我推薦適合的系統和要調整的地方。'],['報價','清楚列出品項、價格和交付時間，付 30% 訂金後開始。'],['調整與試用','交付後試用 7 天，範圍內的調整不限次數。'],['交付與保固','附安裝說明，交付後 7 天內系統出錯免費修。']];
+const flow=[['選系統','說說你現在怎麼做、哪裡最麻煩，我推薦適合的系統和要調整的地方。'],['報價','清楚列出品項、價格和交付時間，付 30% 訂金後開始。'],['製作與修改','付訂金後開始製作，7 天內報價單上的項目可以調整，不限次數。'],['交付與保固','附安裝說明，交付後 7 天內系統出錯免費修。']];
 document.getElementById('flow').innerHTML=flow.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 const pick=(k)=>{for(const x of document.querySelectorAll('#wtabs button'))x.setAttribute('aria-selected',x.id==='wt-'+k);for(const a of document.querySelectorAll('.work'))a.classList.toggle('on',a.id==='w-'+k);};
 document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.id.slice(3));});
