@@ -6,7 +6,7 @@
 <title>敲敲盒子 TinkerBox｜日常小工具</title>
 <meta name="claude:search" content="敲敲盒子 TinkerBox 的商品官網，販售買了就能用、可再客製調整的現成網頁小系統。以上方選單切換首頁、商品、服務、合作流程與聯絡表單等分頁。米白底搭配黃、粉、藍、綠的蠟筆色塊，商品以實際系統的截圖呈現。">
 <meta property="og:title" content="敲敲盒子 TinkerBox｜日常小工具">
-<meta property="og:description" content="每天在用的現成小系統，買了就能用，再照你的習慣調整。訂便當、英文闖關、共用紀錄、自動計算，一次買斷不用月費。">
+<meta property="og:description" content="日常在用的現成小系統，買了就能用，再照你的習慣調整。訂便當、英文闖關、共用紀錄、自動計算，一次買斷不用月費。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,8 +145,8 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 </style>
 <section class="band view" id="works">
 <div class="wrap">
-<h2>現成系統：都是我每天在用的</h2>
-<p class="intro">每一套都是從真實的麻煩做出來、天天在用的。直接買就能用，也可以照你的習慣調整功能和配色。</p>
+<h2>現成系統：都是我日常在用的</h2>
+<p class="intro">每一套都是從真實的麻煩做出來、平時就在用的。直接買就能用，也可以照你的習慣調整功能和配色。</p>
 <div class="wcats" id="wcats" aria-label="作品分類"></div>
 <div class="wtabs" role="tablist" id="wtabs"></div>
 <div id="worklist"></div>
@@ -213,7 +213,7 @@ form .btn{background:#F5C431;color:#3B2A20;justify-self:start}
 <div class="info">
 <h2>說說你的麻煩事</h2>
 <p>不用懂技術，用你自己的話回答就好。我看完會告訴你：現成的系統可以直接用，還是需要調整，並一次報好價格。兩天內回覆。</p>
-<a class="line" href="https://line.me/R/ti/p/@614htgps" style="display:block;text-decoration:none">LINE 官方帳號<br><b>@614htgps</b></a>
+<a class="line" href="https://lin.ee/RVpmlHt" style="display:block;text-decoration:none">LINE 官方帳號<br><b><img src="https://scdn.line-apps.com/n/line_add_friends/btn/zh-Hant.png" alt="加入好友" width="84" height="26" style="border:0;display:inline-block;vertical-align:middle"></b></a>
 <a class="line threads" href="https://www.threads.net/@tinkerboxstudio" style="display:block;text-decoration:none;background:#FBF7EC;color:#3B2A20">Threads<br><b>@tinkerboxstudio</b></a>
 <a class="line" href="https://www.instagram.com/tinkerboxstudio/" style="display:block;text-decoration:none;background:#F49AB0;color:#3B2A20">Instagram<br><b>@tinkerboxstudio</b></a>
 </div>
@@ -263,13 +263,13 @@ const svcs=[
 {t:'現成系統',p:'從上面挑一套，買了就能用。一次買斷，不用月費。',i:ic('<rect x="10" y="14" width="24" height="20" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M10 20h24M18 14v-3h8v3" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')},
 {t:'客製調整',p:'照你的習慣加欄位、改流程、換配色、做手機版。',i:ic('<path d="M14 30l12-12M24 14l6 6M12 32l2-6 4 4z" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')},
 {t:'追加功能',p:'需要原本沒有的功能，例如匯出、提醒、統計圖。',i:ic('<circle cx="22" cy="22" r="11" fill="none" stroke="#000" stroke-width="2.5"/><path d="M22 16v12M16 22h12" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>')},
-{t:'全新訂做',p:'找不到合用的，就從頭幫你做一套，內含 6 項功能調整。',i:ic('<path d="M22 10l3.5 7 7.5 1-5.5 5.3 1.3 7.7L22 27.4 15.2 31l1.3-7.7L11 18l7.5-1z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')}];
+{t:'量身打造',p:'現有的都不太合用？就以現有的系統為基礎，幫你重新做一套。',i:ic('<path d="M22 10l3.5 7 7.5 1-5.5 5.3 1.3 7.7L22 27.4 15.2 31l1.3-7.7L11 18l7.5-1z" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')}];
 document.getElementById('svcgrid').innerHTML=svcs.map(s=>`<div class="svc">${s.i}<h3>${s.t}</h3><p>${s.p}</p></div>`).join('');
 const flow=[['選系統','說說你現在怎麼做、哪裡最麻煩，我推薦適合的系統和要調整的地方。'],['報價','清楚列出品項、價格和交付時間，付 30% 訂金後開始。'],['製作與修改','付訂金後開始製作，7 天內報價單上的項目可以調整，不限次數。'],['交付與保固','附安裝說明，交付後 7 天內系統出錯免費修。']];
 document.getElementById('flow').innerHTML=flow.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
 const pick=(k)=>{for(const x of document.querySelectorAll('#wtabs button'))x.setAttribute('aria-selected',x.id==='wt-'+k);for(const a of document.querySelectorAll('.work'))a.classList.toggle('on',a.id==='w-'+k);};
 document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.id.slice(3));});
-const cats=['全部','親子育兒','費用計算機','辦公室小工具','訂單管理'];
+const cats=['全部','親子育兒','費用計算機','辦公室小工具','訂單管理','旅遊規劃'];
 const wc=document.getElementById('wcats');
 wc.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
 wc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.textContent;for(const x of wc.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);let first=null;for(const w of works){const show=c==='全部'||w.kind===c;document.getElementById('wt-'+w.k).hidden=!show;if(show&&!first)first=w.k;}if(first)pick(first);});
@@ -279,6 +279,8 @@ const setWant=v=>{document.getElementById('tp').value=v;document.getElementById(
 document.getElementById('worklist').addEventListener('click',e=>{const a=e.target.closest('[data-want]');if(!a)return;setWant(a.dataset.want);});
 addEventListener('hashchange',show);show();
 const FORM_URL='https://script.google.com/macros/s/AKfycbzrschl_zuBSSKNRd883UsMAzpiUrO4UwP18FbXFfFteqnWl4x53ymoyjwWHWd5xYopIA/exec';
+// 瀏覽人次：每次打開官網記一次，只記次數，不記任何個人資料
+try{if(!sessionStorage.getItem('tbv')){sessionStorage.setItem('tbv','1');fetch(FORM_URL+'?hit=1',{mode:'no-cors'}).catch(()=>{})}}catch(e){}
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg'),btn=e.target.querySelector('button');
 if(!FORM_URL){m.textContent='表單還在設定中，請先用 LINE 聯絡我。';return;}
 btn.disabled=true;m.textContent='送出中…';
