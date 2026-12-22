@@ -330,7 +330,10 @@ document.getElementById('worklist').addEventListener('click',e=>{const a=e.targe
 addEventListener('hashchange',show);show();
 const FORM_URL='https://script.google.com/macros/s/AKfycbzrschl_zuBSSKNRd883UsMAzpiUrO4UwP18FbXFfFteqnWl4x53ymoyjwWHWd5xYopIA/exec';
 // 瀏覽人次：每次打開官網記一次，只記次數，不記任何個人資料
-try{if(!sessionStorage.getItem('tbv')){sessionStorage.setItem('tbv','1');fetch(FORM_URL+'?hit=1',{mode:'no-cors'}).catch(()=>{})}}catch(e){}
+// 店主自己的裝置不計：用網址加 ?me=1 開一次就記住，?me=0 取消
+try{const q=new URLSearchParams(location.search),me=q.get('me');if(me==='1'||me==='0'){if(me==='1')localStorage.setItem('tb-me','1');else localStorage.removeItem('tb-me');history.replaceState(null,'',location.pathname+location.hash);
+const n=document.createElement('p');n.textContent=me==='1'?'設定好了，這台裝置以後不計入瀏覽次數':'已取消，這台裝置會重新計入瀏覽次數';n.style.cssText='position:fixed;left:16px;right:16px;top:140px;z-index:99;margin:0 auto;max-width:420px;padding:14px 18px;border-radius:14px;background:#3B2A20;color:#fff;text-align:center';document.body.append(n);setTimeout(()=>n.remove(),6000)}}catch(e){}
+try{if(!localStorage.getItem('tb-me')&&!sessionStorage.getItem('tbv')){sessionStorage.setItem('tbv','1');fetch(FORM_URL+'?hit=1',{mode:'no-cors'}).catch(()=>{})}}catch(e){}
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('msg'),btn=e.target.querySelector('button');
 if(!FORM_URL){m.textContent='表單還在設定中，請先用 LINE 聯絡我。';return;}
 btn.disabled=true;m.textContent='送出中…';
