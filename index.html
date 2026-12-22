@@ -174,7 +174,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <div id="whead">
 <h2>現成系統：都是我日常在用的</h2>
 <p class="intro">每一套都是從真實的麻煩做出來、平時就在用的，也可以照你的習慣調整功能和配色。</p>
-<div class="soon" id="soon"><b>即將推出</b><p>標示「即將推出」的系統還在做開賣前的最後測試。想先預訂歡迎跟我聊聊，交付時間會比平常多 5 個工作天。</p></div>
+<div class="soon" id="soon"><b>即將推出</b><p>標示「即將推出」的系統，我正在做最後的測試。想先用的話歡迎跟我聊聊，我會優先幫你準備，只要多等 5 個工作天。</p></div>
 <div class="finder"><input id="wq" type="search" placeholder="找系統，例如：記帳" aria-label="搜尋系統" autocomplete="off"><div class="wcats" id="wcats" aria-label="作品分類"></div></div>
 <div class="cards" id="cards"></div>
 <p class="none" id="wnone" hidden>沒有找到符合的系統。可以<a href="#contact">告訴我你的需求</a>，我看看能不能幫你做。</p>
@@ -295,7 +295,7 @@ const works=[
 {k:'loan',s:'預售屋、中古屋，每月還款試算',t:'房貸試算',kind:'費用計算機',p:'買預售屋，訂金、簽約金、工程款要分好幾期付；買中古屋，頭期款要一次準備好。再加上房貸，很難一次看清楚要準備多少錢。',d:'預售屋、中古屋兩種都能算。輸入總價和自備款，自動算出每月還款、總利息，以及自備和貸款的比例。',r:'多付一點頭期款能省多少利息，馬上看得到，做決定更有底。',a:'可以加上你常用的付款方式，也能改成分期付款、預算規劃。'}];
 const mask=w=>isSoon(w)?'<span class="badge">即將推出</span>':'';
 document.getElementById('cards').innerHTML=works.map(w=>`<a class="card" id="c-${w.k}" href="#works-${w.k}"><div class="pic"><img src="${shots[w.k]}" alt="" loading="lazy">${mask(w)}</div><div class="tx"><h3>${w.t}</h3><p>${w.s}</p></div></a>`).join('');
-document.getElementById('worklist').innerHTML=works.map(w=>`<article class="work" id="w-${w.k}"><a class="back" href="#works">← 看全部系統</a><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy">${mask(w)}</div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p><a class="btn want" href="#contact" data-want="${w.t}">我想要這套</a>${isSoon(w)?'<p class="pre">還沒正式販售，想先預訂也可以，交付時間會比平常多 5 個工作天。</p>':''}</div></article>`).join('');
+document.getElementById('worklist').innerHTML=works.map(w=>`<article class="work" id="w-${w.k}"><a class="back" href="#works">← 看全部系統</a><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy">${mask(w)}</div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p><a class="btn want" href="#contact" data-want="${w.t}">我想要這套</a>${isSoon(w)?'<p class="pre">這套快要推出囉！想先用的話歡迎跟我說，我會優先幫你準備，再多給我 5 個工作天仔細測試就好。</p>':''}</div></article>`).join('');
 const ic=(s)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--soft)"/>${s}</svg>`;
 const svcs=[
 {t:'現成系統',p:'從上面挑一套，買了就能用。一次買斷，不用月費。',i:ic('<rect x="10" y="14" width="24" height="20" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M10 20h24M18 14v-3h8v3" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')},
