@@ -135,7 +135,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 .shot{background:var(--card);border-radius:20px;padding:clamp(14px,2vw,24px)}
 .shot{display:flex;justify-content:center;position:relative}
 .soon{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--card);color:var(--ink);max-width:60em}.soon p{margin:0;font-size:15px;line-height:1.6}
-.soon b{flex:none;background:#EF7896;color:#3B2A20;font-weight:900;font-size:14px;line-height:1.4;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.soon[hidden]{display:none}.soon b{flex:none;background:#EF7896;color:#3B2A20;font-weight:900;font-size:14px;line-height:1.4;padding:5px 14px;border-radius:999px;white-space:nowrap}
 .shot{overflow:hidden}.badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(60,60,60,.58);color:#fff;font-weight:900;font-size:clamp(28px,3.4vw,42px);letter-spacing:.12em;text-indent:.12em;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 @media(max-width:820px){.soon{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;margin-top:12px}.soon p{font-size:14px}}
 .shot img{display:block;max-width:100%;max-height:460px;width:auto;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
@@ -154,7 +154,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <div class="wrap">
 <h2>現成系統：都是我日常在用的</h2>
 <p class="intro">每一套都是從真實的麻煩做出來、平時就在用的，也可以照你的習慣調整功能和配色。</p>
-<div class="soon"><b>即將推出</b><p>這些系統正在做開賣前的最後測試，還沒正式販售。想先預訂的話，歡迎跟我聊聊，我會優先幫你準備；因為要多留時間測試，交付時間會比平常多 5 個工作天。</p></div>
+<div class="soon" id="soon"><b>即將推出</b><p>標示「即將推出」的系統正在做開賣前的最後測試，還沒正式販售。想先預訂的話，歡迎跟我聊聊，我會優先幫你準備；因為要多留時間測試，交付時間會比平常多 5 個工作天。</p></div>
 <div class="wcats" id="wcats" aria-label="作品分類"></div>
 <div class="wtabs" role="tablist" id="wtabs"></div>
 <div id="worklist"></div>
@@ -257,6 +257,9 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:ce
 {
 const shots={bento:'img/bento-stats.jpg',baby:'img/baby.jpg',leave:'img/leave.jpg',eng:'img/english.jpg',jpy:'img/jpy.jpg',loan:'img/loan.jpg',photo:'img/photo.jpg',trip:'img/trip.jpg',card:'img/card.jpg',reimb:'img/reimburse.jpg'};
 const alts={trip:'行程安排小幫手一鍵產生的手繪風行程圖：兩天的時間、景點、交通時間和貼心小提醒',bento:'訂便當系統後台統計：今日訂購進度、取餐統計，以及每個品項的份數和金額',baby:'育兒日誌的疫苗頁：顯示已完成劑數與接下來的疫苗',leave:'特休計算器首頁：本年度剩餘特休天數與時數',eng:'英文教室的怪獸闖關地圖',jpy:'台日匯率記帳本：輸入日期與含手續費的實際匯率',loan:'房貸試算（預售屋、中古屋都能算）：每月還款金額與自備款、貸款比例',reimb:'請款小工具：私車公用的發票明細，自動算出未稅、營業稅和含稅總額',card:'待繳帳本：待繳款金額、記一筆消費，以及各分類花費的圓餅圖',photo:'寶寶照片月齡整理：改名前先預覽，每個檔案前面加上拍攝當時的歲數'};
+// 已正式開賣的系統代號（works 裡的 k），例如 ['bento','loan']；沒列在這裡的都顯示「即將推出」
+const onSale=[];
+const isSoon=w=>!onSale.includes(w.k);
 const works=[
 {k:'bento',t:'訂便當系統',kind:'訂單管理',p:'以前辦公室訂便當靠 Email 來回，我要一筆一筆複製貼上，再數相同的品項有幾份、總共多少錢，才能跟老闆下訂，非常花時間。',d:'同事自己上網點餐，也能查詢或修改；到時間自動結單。系統自動合併相同品項、算好份數和總金額，還有今日熱門排行。後台還能管收款（現金、轉帳、儲值）、比對轉帳，午餐和下午茶分開統計。手機、電腦都能用。',r:'結單後直接截圖傳給老闆下訂，原本要整理好久的事，現在幾秒鐘就完成。',a:'菜單、店家、結單時間都能自己設定，也可以改成飲料團購、社團訂餐、活動報名。'},
 {k:'eng',t:'英文教室',kind:'親子育兒',p:'遠距教孩子英文時，互動少，孩子很難有動力。',d:'爸媽和孩子可以即時互動的教學網頁，搭配闖關地圖和怪獸圖鑑收集。',r:'學英文變得像玩遊戲，孩子會為了過關、集滿圖鑑而主動練習。',a:'可以換成你的教材和單字，適合家教、補習班、親子共學。'},
@@ -269,7 +272,7 @@ const works=[
 {k:'card',t:'待繳帳本',kind:'費用計算機',p:'記帳 App 不是只能看一個月，就是只能看一年，跨年累積還沒繳的卡費根本看不到；配色也不好看，看了就不想記。',d:'手機填金額、點分類就記好。信用卡模式顯示一路累積的待繳款，繳費後自動扣掉；一般模式顯示本月花費，適合只想簡單記帳的家人。',r:'打開就知道還有多少沒繳，之後還能花多少心裡有數。',a:'可以換成你喜歡的配色和分類，也能改成家庭共用記帳、零用錢紀錄。'},
 {k:'loan',t:'房貸試算',kind:'費用計算機',p:'買預售屋，訂金、簽約金、工程款要分好幾期付；買中古屋，頭期款要一次準備好。再加上房貸，很難一次看清楚要準備多少錢。',d:'預售屋、中古屋兩種都能算。輸入總價和自備款，自動算出每月還款、總利息，以及自備和貸款的比例。',r:'多付一點頭期款能省多少利息，馬上看得到，做決定更有底。',a:'可以加上你常用的付款方式，也能改成分期付款、預算規劃。'}];
 document.getElementById('wtabs').innerHTML=works.map((w,i)=>`<button type="button" role="tab" id="wt-${w.k}" aria-selected="${i===0}">${w.t}</button>`).join('');
-document.getElementById('worklist').innerHTML=works.map((w,i)=>`<article class="work${i===0?' on':''}" id="w-${w.k}"><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy"><span class="badge">即將推出</span></div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p><a class="btn want" href="#contact" data-want="${w.t}">我想要這套</a></div></article>`).join('');
+document.getElementById('worklist').innerHTML=works.map((w,i)=>`<article class="work${i===0?' on':''}" id="w-${w.k}"><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy">${isSoon(w)?'<span class="badge">即將推出</span>':''}</div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p><a class="btn want" href="#contact" data-want="${w.t}">我想要這套</a></div></article>`).join('');
 const ic=(s)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--soft)"/>${s}</svg>`;
 const svcs=[
 {t:'現成系統',p:'從上面挑一套，買了就能用。一次買斷，不用月費。',i:ic('<rect x="10" y="14" width="24" height="20" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M10 20h24M18 14v-3h8v3" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')},
@@ -282,9 +285,11 @@ document.getElementById('flow').innerHTML=flow.map(f=>`<div><h3>${f[0]}</h3><p>$
 const pick=(k)=>{for(const x of document.querySelectorAll('#wtabs button'))x.setAttribute('aria-selected',x.id==='wt-'+k);for(const a of document.querySelectorAll('.work'))a.classList.toggle('on',a.id==='w-'+k);};
 document.getElementById('wtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(b.id.slice(3));});
 const cats=['全部','親子育兒','費用計算機','辦公室小工具','訂單管理','旅遊規劃'];
+if(works.some(isSoon)&&!works.every(isSoon))cats.push('即將推出');
+document.getElementById('soon').hidden=!works.some(isSoon);
 const wc=document.getElementById('wcats');
 wc.innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i===0}">${c}</button>`).join('');
-wc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.textContent;for(const x of wc.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);let first=null;for(const w of works){const show=c==='全部'||w.kind===c;document.getElementById('wt-'+w.k).hidden=!show;if(show&&!first)first=w.k;}if(first)pick(first);});
+wc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.textContent;for(const x of wc.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);let first=null;for(const w of works){const show=c==='全部'||(c==='即將推出'?isSoon(w):w.kind===c);document.getElementById('wt-'+w.k).hidden=!show;if(show&&!first)first=w.k;}if(first)pick(first);});
 const views=['home','works','services','process','contact'];
 const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';for(const id of views)document.getElementById(id).classList.toggle('on',id===v);for(const a of document.querySelectorAll('nav .links a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v),a.getAttribute('href')==='#'+v&&a.setAttribute('aria-current','page');window.scrollTo(0,0);};
 const setWant=v=>{document.getElementById('tp').value=v;document.getElementById('wantname').textContent=v;document.getElementById('want').hidden=!v;};document.getElementById('wantx').addEventListener('click',()=>setWant(''));
