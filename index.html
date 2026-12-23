@@ -280,7 +280,7 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:ce
 const shots={bento:'img/bento-stats.jpg',baby:'img/baby.jpg',leave:'img/leave.jpg',eng:'img/english.jpg',jpy:'img/jpy.jpg',loan:'img/loan.jpg',photo:'img/photo.jpg',trip:'img/trip.jpg',card:'img/card.jpg',reimb:'img/reimburse.jpg'};
 const alts={trip:'行程安排小幫手一鍵產生的手繪風行程圖：兩天的時間、景點、交通時間和貼心小提醒',bento:'訂便當系統後台統計：今日訂購進度、取餐統計，以及每個品項的份數和金額',baby:'育兒日誌的疫苗頁：顯示已完成劑數與接下來的疫苗',leave:'特休計算器首頁：本年度剩餘特休天數與時數',eng:'英文教室的怪獸闖關地圖',jpy:'台日匯率記帳本：輸入日期與含手續費的實際匯率',loan:'房貸試算（預售屋、中古屋都能算）：每月還款金額與自備款、貸款比例',reimb:'請款小工具：私車公用的發票明細，自動算出未稅、營業稅和含稅總額',card:'待繳帳本：待繳款金額、記一筆消費，以及各分類花費的圓餅圖',photo:'寶寶照片月齡整理：改名前先預覽，每個檔案前面加上拍攝當時的歲數'};
 // 已正式開賣的系統代號（works 裡的 k），例如 ['bento','loan']；沒列在這裡的都顯示「即將推出」
-const onSale=[];
+const onSale=['card'];
 const isSoon=w=>!onSale.includes(w.k);
 const works=[
 {k:'bento',s:'自己點餐、自動結單、算好總數',t:'訂便當系統',kind:'訂單管理',p:'辦公室訂便當靠 Email 來回，負責的人要一筆一筆複製貼上，再數相同的品項有幾份、總共多少錢，才能跟老闆下訂，非常花時間。',d:'同事自己上網點餐，也能查詢或修改；到時間自動結單。系統自動合併相同品項、算好份數和總金額，還有今日熱門排行。後台還能管收款（現金、轉帳、儲值）、比對轉帳，午餐和下午茶分開統計。手機、電腦都能用。',r:'結單後直接截圖傳給老闆下訂，原本要整理好久的事，現在幾秒鐘就完成。',a:'菜單、店家、結單時間都能自己設定，也可以改成飲料團購、社團訂餐、活動報名。'},
