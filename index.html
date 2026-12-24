@@ -174,7 +174,7 @@ nav .links a[aria-current=page]{background:var(--deep);color:var(--on)}
 <div id="whead">
 <h2>現成系統：生活常用的小幫手</h2>
 <p class="intro">每一套都是針對生活裡常見的小麻煩設計的，也可以照你的習慣調整功能和配色。</p>
-<div class="soon" id="soon"><b>即將推出</b><p>標示「即將推出」的系統，我正在做最後的測試。想先用的話歡迎跟我聊聊，我會優先幫你準備，只要多給我 5 個工作天。</p></div>
+<div class="soon" id="soon"><b>即將推出</b><p>標示「即將推出」的系統都已經做好了，我正在準備安裝說明和教學影片。想先用的話歡迎跟我聊聊，我會優先幫你準備，只要多給我 5 個工作天。</p></div>
 <div class="finder"><input id="wq" type="search" placeholder="找系統，例如：記帳" aria-label="搜尋系統" autocomplete="off"><div class="wcats" id="wcats" aria-label="作品分類"></div></div>
 <div class="cards" id="cards"></div>
 <p class="none" id="wnone" hidden>沒有找到符合的系統。可以<a href="#contact">告訴我你的需求</a>，我看看能不能幫你做。</p>
@@ -296,7 +296,7 @@ const works=[
 works.sort((a,b)=>isSoon(a)-isSoon(b)); // 已開賣的排最前面
 const mask=w=>isSoon(w)?'<span class="badge">即將推出</span>':'';
 document.getElementById('cards').innerHTML=works.map(w=>`<a class="card" id="c-${w.k}" href="#works-${w.k}"><div class="pic"><img src="${shots[w.k]}" alt="" loading="lazy">${mask(w)}</div><div class="tx"><h3>${w.t}</h3><p>${w.s}</p></div></a>`).join('');
-document.getElementById('worklist').innerHTML=works.map(w=>`<article class="work" id="w-${w.k}"><a class="back" href="#works">← 看全部系統</a><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy">${mask(w)}</div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p><a class="btn want" href="#contact" data-want="${w.t}">我想要這套</a>${isSoon(w)?'<p class="pre">這套快要推出囉！想先用的話歡迎跟我說，我會優先幫你準備，再多給我 5 個工作天仔細測試就好。</p>':''}</div></article>`).join('');
+document.getElementById('worklist').innerHTML=works.map(w=>`<article class="work" id="w-${w.k}"><a class="back" href="#works">← 看全部系統</a><div class="shot"><img src="${shots[w.k]}" alt="${alts[w.k]}" loading="lazy">${mask(w)}</div><div><span class="kind">${w.kind}</span><h3>${w.t}</h3><div class="steps"><div><b>困擾</b><p>${w.p}</p></div><div><b>做法</b><p>${w.d}</p></div><div><b>成果</b><p>${w.r}</p></div></div><p class="ask"><b>可以這樣調整：</b>${w.a}</p><a class="btn want" href="#contact" data-want="${w.t}">我想要這套</a>${isSoon(w)?'<p class="pre">這套已經做好囉，正在準備安裝說明和教學影片！想先用的話歡迎跟我說，我會優先幫你準備，只要多給我 5 個工作天。</p>':''}</div></article>`).join('');
 const ic=(s)=>`<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--soft)"/>${s}</svg>`;
 const svcs=[
 {t:'現成系統',p:'從上面挑一套，買了就能用。一次買斷，不用月費。',i:ic('<rect x="10" y="14" width="24" height="20" rx="3" fill="none" stroke="#000" stroke-width="2.5"/><path d="M10 20h24M18 14v-3h8v3" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>')},
